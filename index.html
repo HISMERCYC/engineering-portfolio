@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The engineering portfolio of a Mechatronics Engineering student at FUTO.">
+  <title>Hismercy Okoro | Engineering Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f8f7f2;
+      --sage: #91a997;
+      --forest: #244b3c;
+      --dark: #19372d;
+      --gold: #b99b68;
+      --white: #ffffff;
+      --text: #34443c;
+      --muted: #78847d;
+      --border: #e6e8df;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Manrope', sans-serif;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248,247,242,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.7rem;
+      color: var(--forest);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+
+    .button {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.25s;
+    }
+
+    .button-primary {
+      background: var(--forest);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      border: 1px solid var(--forest);
+      color: var(--forest);
+    }
+
+    .button-outline:hover {
+      background: var(--forest);
+      color: white;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 85px 0;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.7rem, 5vw, 4.4rem);
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--sage);
+    }
+
+    .hero-description {
+      max-width: 530px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 20px;
+      left: -20px;
+      background: var(--white);
+      padding: 17px 22px;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .image-caption strong {
+      display: block;
+      color: var(--forest);
+    }
+
+    .image-caption small {
+      color: var(--muted);
+    }
+
+    /* About */
+
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-image img {
+      height: 390px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .about-content h2 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .detail {
+      padding: 15px;
+      background: var(--cream);
+      border-radius: 5px;
+    }
+
+    .detail strong {
+      display: block;
+      color: var(--forest);
+      font-size: 0.9rem;
+    }
+
+    .detail span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Expertise */
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .expertise-card {
+      background: var(--white);
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      transition: 0.25s;
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sage);
+    }
+
+    .expertise-icon {
+      font-size: 1.8rem;
+      margin-bottom: 18px;
+    }
+
+    .expertise-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .expertise-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Projects */
+
+    .projects {
+      background: var(--white);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-tag {
+      color: var(--gold);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .project-content h3 {
+      margin: 10px 0;
+      font-size: 1.35rem;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .project-status {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--forest);
+      background: #e8eee8;
+      padding: 6px 10px;
+      border-radius: 3px;
+    }
+
+    /* Process */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-item {
+      border-top: 2px solid var(--sage);
+      padding-top: 20px;
+    }
+
+    .process-number {
+      color: var(--gold);
+      font-family: 'Manrope', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .process-item h3 {
+      font-size: 1.05rem;
+      margin: 10px 0;
+    }
+
+    .process-item p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Education */
+
+    .education {
+      background: var(--white);
+    }
+
+    .education-card {
+      background: var(--cream);
+      border-left: 4px solid var(--sage);
+      padding: 28px;
+      max-width: 750px;
+    }
+
+    .education-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+    }
+
+    /* Contact */
+
+    .contact {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: white;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 18px;
+    }
+
+    .contact p {
+      color: #c5d1ca;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .social-links a {
+      color: #e5eae6;
+      font-size: 0.9rem;
+    }
+
+    .social-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Footer */
+
+    footer {
+      background: #142c24;
+      color: #aebdb4;
+      padding: 22px 0;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 800px) {
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: var(--cream);
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-image img {
+        height: 330px;
+      }
+
+      .image-caption {
+        left: 10px;
+      }
+
+      .expertise-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .section {
+        padding: 65px 0;
+      }
+
+      .expertise-grid,
+      .project-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-details {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">H<span>.</span> OKORO</a>
+
+      <button class="menu-button" id="menuButton" aria-label="Open navigation menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="hero container" id="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Mechatronics Engineering</div>
+          <h1>Building ideas into <span>real-world solutions.</span></h1>
+
+          <p class="hero-description">
+            I am a Mechatronics Engineering student interested in embedded
+            systems, robotics, automation and intelligent technologies.
+            I am focused on learning through practical engineering projects
+            and solving real-world problems.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="button button-primary">Explore Projects</a>
+            <a href="#about" class="button button-outline">More About Me</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1000"
+            alt="Engineering workbench"
+          >
+          <div class="image-caption">
+            <strong>Learning. Building. Improving.</strong>
+            <small>A practical engineering journey.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=900"
+            alt="Engineering laboratory"
+          >
+        </div>
+
+        <div class="about-content">
+          <div class="eyebrow">About Me</div>
+          <h2>Curiosity is where engineering begins.</h2>
+
+          <p>
+            I am a Mechatronics Engineering student at the Federal University
+            of Technology, Owerri (FUTO), Nigeria.
+          </p>
+
+          <p>
+            My interests lie at the intersection of electronics, mechanical
+            systems, programming and intelligent automation. I enjoy
+            understanding how things work and exploring how different
+            engineering disciplines can work together.
+          </p>
+
+          <p>
+            My goal is to develop practical skills, build useful technologies
+            and contribute to engineering solutions that address everyday
+            challenges.
+          </p>
+
+          <div class="about-details">
+            <div class="detail">
+              <strong>Education</strong>
+              <span>Mechatronics Engineering</span>
+            </div>
+
+            <div class="detail">
+              <strong>Institution</strong>
+              <span>FUTO, Nigeria</span>
+            </div>
+
+            <div class="detail">
+              <strong>Primary Interest</strong>
+              <span>Embedded Systems</span>
+            </div>
+
+            <div class="detail">
+              <strong>Approach</strong>
+              <span>Practical Learning</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section class="section" id="expertise">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Technical Interests</div>
+          <h2>Areas I am exploring</h2>
+          <p>
+            These are the engineering fields I am currently studying,
+            developing skills in and exploring through practical work.
+          </p>
+        </div>
+
+        <div class="expertise-grid">
+
+          <div class="expertise-card">
+            <div class="expertise-icon">⌘</div>
+            <h3>Embedded Systems</h3>
+            <p>
+              Microcontrollers, sensors, electronic circuits and
+              hardware-software integration.
+            </p>
+          </div>
+
+          <div class="expertise-card">
+            <div class="expertise-icon">⚙</div>
+            <h3>Robotics</h3>
+            <p>
+              Exploring robotic systems, motion control, actuators
+              and intelligent machines.
+            </p>
+          </div>
+
+          <div class="expertise-card">
+            <div class="expertise-icon">⌁</div>
+            <h3>Automation</h3>
+            <p>
+              Developing an understanding of automated processes,
+              control systems and industrial applications.
+            </p>
+          </div>
+
+          <div class="expertise-card">
+            <div class="expertise-icon">▦</div>
+            <h3>PCB Design</h3>
+            <p>
+              Electronic circuit design, schematic development
+              and printed circuit board layout.
+            </p>
+          </div>
+
+          <div class="expertise-card">
+            <div class="expertise-icon">⌨</div>
+            <h3>Programming</h3>
+            <p>
+              Learning programming and software development
+              for engineering applications.
+            </p>
+          </div>
+
+          <div class="expertise-card">
+            <div class="expertise-icon">◈</div>
+            <h3>Artificial Intelligence</h3>
+            <p>
+              Exploring intelligent systems, computer vision
+              and AI-enabled engineering applications.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Selected Projects</div>
+          <h2>Engineering projects</h2>
+          <p>
+            A growing collection of practical experiments, prototypes
+            and engineering projects. Detailed documentation will be
+            available through individual project repositories.
+          </p>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
+              alt="Electronic circuit board"
+              loading="lazy"
+            >
+            <div class="project-content">
+              <span class="project-tag">Embedded Systems</span>
+              <h3>Smart Street Lighting</h3>
+              <p>
+                Exploring an intelligent lighting system that can
+                automatically respond to environmental conditions.
+              </p>
+              <span class="project-status">Project showcase in development</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900"
+              alt="Robotics technology"
+              loading="lazy"
+            >
+            <div class="project-content">
+              <span class="project-tag">Robotics</span>
+              <h3>Robotics Experiments</h3>
+              <p>
+                Exploring the relationship between electronics,
+                mechanical movement, sensors and control.
+              </p>
+              <span class="project-status">Project showcase in development</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=900"
+              alt="Engineering experiment"
+              loading="lazy"
+            >
+            <div class="project-content">
+              <span class="project-tag">Engineering Research</span>
+              <h3>Practical Engineering Experiments</h3>
+              <p>
+                Documenting the process of testing ideas,
+                learning from results and improving designs.
+              </p>
+              <span class="project-status">Project showcase in development</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900"
+              alt="Engineering design workspace"
+              loading="lazy"
+            >
+            <div class="project-content">
+              <span class="project-tag">Electronics</span>
+              <h3>Electronics and Circuit Design</h3>
+              <p>
+                Exploring electronic components, circuit simulation,
+                schematic design and PCB development.
+              </p>
+              <span class="project-status">Project showcase in development</span>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ENGINEERING PROCESS -->
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">My Approach</div>
+          <h2>From an idea to a working system</h2>
+          <p>
+            Engineering is a process of understanding problems,
+            designing solutions, testing and continuous improvement.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <div class="process-item">
+            <div class="process-number">01</div>
+            <h3>Understand</h3>
+            <p>Study the problem and identify what the system needs to achieve.</p>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">02</div>
+            <h3>Design</h3>
+            <p>Develop the concept, select components and plan the solution.</p>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">03</div>
+            <h3>Build and Test</h3>
+            <p>Develop prototypes, conduct experiments and evaluate performance.</p>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">04</div>
+            <h3>Improve</h3>
+            <p>Analyse results, identify limitations and refine the design.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section education" id="education">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Academic Background</div>
+          <h2>Education</h2>
+        </div>
+
+        <div class="education-card">
+          <h3>Federal University of Technology, Owerri</h3>
+          <p>Mechatronics Engineering</p>
+          <p>Nigeria</p>
+          <p>
+            Academic focus: mechanical engineering, electronics,
+            programming, control systems and integrated engineering.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container">
+
+        <div class="eyebrow">Get in Touch</div>
+        <h2>Let's connect and build something meaningful.</h2>
+
+        <p>
+          I welcome opportunities to learn, collaborate, exchange
+          engineering ideas and work on meaningful technology projects.
+        </p>
+
+        <a
+          href="https://www.linkedin.com/in/hismercy-okoro-4368ab416/"
+          class="button button-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Connect on LinkedIn
+        </a>
+
+        <div class="social-links">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+          <a
+            href="https://www.linkedin.com/in/hismercy-okoro-4368ab416/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >LinkedIn</a>
+
+          <a
+            href="https://www.facebook.com/profile.php?id=100093876530319"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Facebook</a>
+
+          <a
+            href="https://www.tiktok.com/@hismercyc"
+            target="_blank"
+            rel="noopener noreferrer"
+          >TikTok</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Hismercy Okoro. Engineering Portfolio.
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
